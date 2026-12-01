@@ -1,0 +1,16 @@
+node_modules/
+target/
+dist/
+build*/
+data/
+.*-check/
+.env
+.env.*
+*.log
+*.jar
+*.tar.gz
+*.pem
+*.key
+*.sec
+*.signed.so
+config_cloud.ini

@@ -1,0 +1,20 @@
+# SGX 模拟模式：MySQL 存元数据 + 真实 SecGear Enclave(SGX) 加解密
+# 与 mysql-demo 的区别：secgear.mode=sgx，加解密由 Enclave C++ 执行（密钥 seal 在 TEE 内）
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/securefile?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USER:secfile}
+    password: ${DB_PASSWORD}
+
+server:
+  address: 127.0.0.1
+
+app:
+  storage-dir: /data/cipher
+  jwt-secret: ${JWT_SECRET}
+  jwt-expire-hours: 24
+
+secgear:
+  mode: sgx
+  executable: ${SECGEAR_EXECUTABLE:/usr/local/bin/secgear_filecli}

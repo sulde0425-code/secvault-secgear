@@ -1,0 +1,21 @@
+[Unit]
+Description=SecVault Backend (MySQL + SecGear SGX Enclave)
+After=network.target mysqld.service
+Wants=mysqld.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/secfile
+Environment=DB_USER=secfile
+Environment=DB_PASSWORD=change_me
+Environment=JWT_SECRET=please-change-this-jwt-secret-to-a-long-random-value
+Environment=SECGEAR_EXECUTABLE=/usr/local/bin/secgear_filecli
+ExecStart=/usr/bin/java -jar /opt/secfile/securefile-1.0.0.jar --spring.profiles.active=sgx
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

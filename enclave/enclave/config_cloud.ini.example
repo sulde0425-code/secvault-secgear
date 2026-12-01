@@ -1,0 +1,10 @@
+; iTrustee 签名工具配置模板（sign_tool.sh -m 参数）
+; 真实内容需向华为业务负责人申请开发者证书后获得，切勿提交私钥。
+; 参考：SecGear examples 中的 config_cloud.ini
+
+[cloud]
+; 云侧证书与私钥路径（由华为签发）
+cert_file = /etc/secgear/cloud_cert.pem
+priv_file = /etc/secgear/cloud_priv.pem
+; 设备侧 RSA 公钥（与 rsa_public_key_cloud.pem 配套）
+public_key_file = enclave/rsa_public_key_cloud.pem

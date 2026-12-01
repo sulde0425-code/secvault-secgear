@@ -1,0 +1,28 @@
+enclave {
+    include "secgear_urts.h"
+    include "secgear_dataseal.h"
+    from "secgear_tstdc.edl" import *;
+
+    trusted {
+        /* ---- 密钥管理：密钥在 Enclave 内生成并 seal，明文永不外泄 ---- */
+        public void gen_sealed_key([in, size=len] char* salt, size_t len,
+                                   [out, size=out_len] char* out, size_t out_len);
+
+        /* ---- 认证加密：返回 iv:tag:cipher 组合串 ---- */
+        public void encrypt_buffer([in, size=key_len] char* sealed_key, size_t key_len,
+                                   [in, size=plain_len] unsigned char* plain, size_t plain_len,
+                                   [out, size=out_len] char* out, size_t out_len);
+
+        /* ---- 认证解密：验证 tag 后返回明文 ---- */
+        public void decrypt_buffer([in, size=key_len] char* sealed_key, size_t key_len,
+                                   [in, size=payload_len] char* payload, size_t payload_len,
+                                   [out, size=out_len] unsigned char* out, size_t out_len,
+                                   [out] size_t* out_size);
+
+        /* ---- TEE 内高质量随机数 ---- */
+        public void get_random([out, size=len] unsigned char* buf, size_t len);
+    };
+
+    untrusted {
+    };
+};

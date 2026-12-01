@@ -1,0 +1,19 @@
+[Unit]
+Description=SecVault Secure File Storage Backend
+After=network.target mysqld.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/secfile
+Environment=SECGEAR_MODE=prod
+Environment=DB_PASSWORD=change_me
+ExecStart=/usr/bin/java -jar /opt/secfile/securefile-1.0.0.jar \
+  --spring.profiles.active=prod \
+  --secgear.executable=/vendor/bin/secgear_filecli \
+  --app.storage-dir=/data/cipher
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

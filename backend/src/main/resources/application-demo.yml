@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:securefile;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-demo.sql
+      data-locations: classpath:data-demo.sql
+
+app:
+  storage-dir: ./data/cipher
+
+secgear:
+  mode: demo

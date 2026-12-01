@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: demo   # demo=本地演示(H2内存库+Java AES) | prod=生产(MySQL+真实SecGear Enclave)
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 110MB
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.securefile.pojo
+  configuration:
+    map-underscore-to-camel-case: true
+
+app:
+  storage-dir: ./data/cipher
+  jwt-secret: ${JWT_SECRET:${random.uuid}${random.uuid}}
+  jwt-expire-hours: 24
+  max-upload-bytes: 104857600
+  # 新用户默认配额 100MB，与 init.sql / upgrade_v2.sql 保持一致
+  default-quota-bytes: 104857600
+
+secgear:
+  # demo 模式用 Java AES-GCM 模拟 Enclave；prod 模式通过 ProcessBuilder 调用真实 Enclave CLI
+  mode: ${SECGEAR_MODE:demo}
+  executable: ${SECGEAR_EXECUTABLE:/usr/secgear_Enclave/secgear_filecli}
